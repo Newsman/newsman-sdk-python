@@ -1099,7 +1099,7 @@ result = newsman.transactional.message_send_raw(
 - HTTP method: `POST`
 - Effect: `send`
 - Rate limit: the account limit (1000 calls a minute, all operations together)
-- Seen in practice: Give recipients as a list of plain addresses: ["john@example.org"]. With the {email, name} items the description asks for, the answer has an "invalid" item (reason "Invalid regex email") and a "queued" item for the same recipient, and nothing is delivered or written to the history. The older reference of NewsMAN (https://kb.newsmansmtp.com/api/1.0/message.send_raw) shows plain addresses too. TransactionalMailer.sendRaw() and the mailer bridges send plain addresses.
+- Seen in practice: Give recipients as a list of plain addresses: ["john@example.org"]. {email, name} items, which the description shows, are refused with an error that asks for a list of email strings. TransactionalMailer.sendRaw() and the mailer bridges send plain addresses.
 - Seen in practice: Without account_id NewsMAN looks for the SMTP account by the sender address of the list; when it finds none the answer is error 17003 "Could not find the SMTP account". Pass account_id (the ID shown with the SMTP settings of the NewsMAN account) then.
 - Seen in practice: The answer "queued" means only that the message was taken. A sender address on a domain the SMTP account may not use is answered "queued" too, nothing is delivered, and the history gets a "reject" entry with the reason "notallowed_from_domain <domain>". This is by design: a message goes into a queue, and a reject, or a bounce after the delivery was tried for a while, comes later. Read transactional.emailHistory or accountHistory, or take the events from the transactional webhook, to see what happened.
 

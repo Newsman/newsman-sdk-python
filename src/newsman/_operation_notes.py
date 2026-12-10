@@ -79,12 +79,10 @@ OPERATION_NOTES: Final[dict[str, tuple[str, ...]]] = {
         "or take the events from the transactional webhook, to see what happened.",
     ),
     "transactional.messageSendRaw": (
-        'Give recipients as a list of plain addresses: ["john@example.org"]. With the {email, '
-        'name} items the description asks for, the answer has an "invalid" item (reason "Invalid '
-        'regex email") and a "queued" item for the same recipient, and nothing is delivered or '
-        "written to the history. The older reference of NewsMAN "
-        "(https://kb.newsmansmtp.com/api/1.0/message.send_raw) shows plain addresses too. "
-        "TransactionalMailer.sendRaw() and the mailer bridges send plain addresses.",
+        'Give recipients as a list of plain addresses: ["john@example.org"]. {email, name} items, '
+        "which the description shows, are refused with an error that asks for a "
+        "list of email strings. TransactionalMailer.sendRaw() and the mailer bridges send plain "
+        "addresses.",
         "Without account_id NewsMAN looks for the SMTP account by the sender address of the list;"
         ' when it finds none the answer is error 17003 "Could not find the SMTP account". Pass '
         "account_id (the ID shown with the SMTP settings of the NewsMAN account) then.",
