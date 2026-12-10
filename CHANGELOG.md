@@ -5,9 +5,9 @@ All notable changes to this package are written here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html); see "Versions" in the
 [README](README.md) for what that covers.
 
-## 1.0.0 - Unreleased
+## 1.0.0 - 2026-12-10
 
-First version. Nothing has been tagged or published yet.
+First version.
 
 ### Added
 

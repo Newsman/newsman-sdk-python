@@ -14,18 +14,10 @@ imports, ecommerce remarketing and webhooks.
 - A command line tool (`newsman`) and an MCP server for AI agents.
 - Python 3.10 to 3.15.
 
-> Not published on PyPI yet.
-
 ## Install
 
 ```sh
 pip install newsman-sdk
-```
-
-Until it is on PyPI, install it from GitHub:
-
-```sh
-pip install "git+https://github.com/Newsman/newsman-sdk-python"
 ```
 
 With the async client:
@@ -258,15 +250,15 @@ uvx --from newsman-sdk newsman mcp
 ```
 
 `AgentTools` gives the same four tools to an agent written in Python, and
-[AGENTS.md](AGENTS.md) has the notes for agents that write code against the SDK.
+[AGENTS.md](https://github.com/Newsman/newsman-sdk-python/blob/main/AGENTS.md) has the notes for agents that write code against the SDK.
 
 ## Documentation
 
-- [The guide](docs/README.md): subscribers, messages, ecommerce, webhooks, OAuth, sync and
+- [The guide](https://github.com/Newsman/newsman-sdk-python/blob/main/docs/README.md): subscribers, messages, ecommerce, webhooks, OAuth, sync and
   async, data work, the command line tool, AI agents, testing.
-- [The reference](docs/reference/README.md): one page per API namespace, every operation with
+- [The reference](https://github.com/Newsman/newsman-sdk-python/blob/main/docs/reference/README.md): one page per API namespace, every operation with
   its call, parameters, answer and errors.
-- [Notes for AI agents](AGENTS.md) that write code against the SDK.
+- [Notes for AI agents](https://github.com/Newsman/newsman-sdk-python/blob/main/AGENTS.md) that write code against the SDK.
 
 ## Framework packages
 
@@ -292,14 +284,14 @@ Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15. The tests of the SDK run on every 
 The package follows [Semantic Versioning](https://semver.org). What counts as its public
 interface: everything exported from `newsman` and from its modules whose name does not start
 with an underscore; the commands, options and exit codes of the `newsman` tool; the names and
-inputs of the MCP tools. The first release is 1.0.0; the [changelog](CHANGELOG.md) says what
+inputs of the MCP tools. The first release is 1.0.0; the [changelog](https://github.com/Newsman/newsman-sdk-python/blob/main/CHANGELOG.md) says what
 each version changes.
 
 The methods under `newsman.<namespace>` are generated from NewsMAN's API description. When
 NewsMAN adds an optional parameter, a method gets a new keyword argument; when it adds an
 operation, a method appears.
 
-Security: see [SECURITY.md](SECURITY.md).
+Security: see [SECURITY.md](https://github.com/Newsman/newsman-sdk-python/blob/main/SECURITY.md).
 
 ## License
 

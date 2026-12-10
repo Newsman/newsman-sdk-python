@@ -1,0 +1,42 @@
+name: Publish
+
+# Runs when a release is published on GitHub. It publishes with PyPI's "trusted publishing":
+# GitHub proves to PyPI which repository, workflow and environment is publishing, so no PyPI
+# password or token is stored anywhere. The tag of the release must be the version of the
+# package (for example 1.0.0).
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    name: Publish newsman-sdk on PyPI
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/newsman-sdk
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: The tag is the version of the package
+        run: |
+          version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/newsman/_version.py)"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "The release tag $GITHUB_REF_NAME does not match the package version $version." >&2
+            exit 1
+          fi
+      - run: uv sync --locked
+      - name: Tests
+        run: uv run pytest
+      - name: Build
+        run: uv build
+      - name: Smoke check of the built wheel
+        run: |
+          uv venv wheel-env
+          uv pip install --python wheel-env/bin/python "$(ls "$PWD"/dist/*.whl)[async]"
+          wheel-env/bin/python tools/smoke.py
+      - uses: pypa/gh-action-pypi-publish@release/v1
