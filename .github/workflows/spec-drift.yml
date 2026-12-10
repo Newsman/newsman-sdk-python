@@ -1,0 +1,17 @@
+name: Spec drift
+
+# Fails when the live NewsMAN API spec differs from the snapshot the SDK was generated from.
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+jobs:
+  drift:
+    name: Compare the live spec with the snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Compare
+        run: uv run --no-project tools/spec_update.py

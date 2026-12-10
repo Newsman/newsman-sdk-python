@@ -1,0 +1,21 @@
+# NewsMAN Python SDK
+
+> Python library (Python 3.10+, no dependencies; a blocking client and an async one) for the NewsMAN API V2: email, SMS and WhatsApp marketing - lists, subscribers, segments, newsletters, transactional messages, imports, ecommerce remarketing, webhooks and OAuth. It ships a command line tool (`newsman`), an MCP server (`newsman mcp`) and the same tools as Python functions (`AgentTools`).
+
+Install with `pip install newsman-sdk` (`pip install "newsman-sdk[async]"` for the async client); import it as `newsman`. Create a client with `Newsman("<user id>-<api key>")` and call `newsman.<namespace>.<method>(parameters by their API names, as keyword arguments)`, for example `newsman.list.all()`. Method names are snake_case (`subscriber.saveSubscribe` is `newsman.subscriber.save_subscribe()`). With `AsyncNewsman` the same calls are awaited. Operation names and parameters must be looked up, not guessed: run `newsman list-methods` and `newsman describe <namespace.method>`.
+
+## Documentation
+
+- [README](https://raw.githubusercontent.com/Newsman/newsman-sdk-python/main/README.md): install, first call, paging, errors, settings, async, the helpers, the command line tool
+- [Notes for AI agents](https://raw.githubusercontent.com/Newsman/newsman-sdk-python/main/AGENTS.md): calling conventions, helpers, traps, safety rules, the command line tool, the MCP server and the agent tools
+- [Guide](https://raw.githubusercontent.com/Newsman/newsman-sdk-python/main/docs/README.md): one page per subject - subscribers, messages, ecommerce, webhooks, OAuth, sync and async, data work, command line, AI agents, testing, Python versions and transports
+
+## API reference
+
+- [Reference pages of the SDK](https://raw.githubusercontent.com/Newsman/newsman-sdk-python/main/docs/reference/README.md): one page per namespace; each operation with its Python call, parameters, answer, error codes and how the API behaves in practice
+- [NewsMAN API V2 documentation](https://api.newsman.app/docs/en): every operation, by namespace
+- [OpenAPI description](https://api.newsman.app/docs/spec/en): the machine-readable source the SDK is generated from
+
+## Optional
+
+- `describe_operation(id)` from `newsman.reference`: summary, parameters, answer, error codes, rate limit, paging and notes of an operation, as data

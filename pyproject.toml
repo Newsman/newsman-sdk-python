@@ -1,0 +1,158 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-sdk"
+dynamic = ["version"]
+description = "Python SDK for the NewsMAN API V2: email, SMS and WhatsApp marketing, transactional email, remarketing."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Newsman", email = "info@newsman.com" }]
+keywords = [
+    "newsman",
+    "sdk",
+    "api",
+    "email",
+    "newsletter",
+    "sms",
+    "transactional",
+    "remarketing",
+    "mcp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Communications :: Email",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+# The sync client needs nothing but Python itself.
+dependencies = []
+
+[project.optional-dependencies]
+# The async client (AsyncNewsman) makes its calls with httpx2, the continuation of httpx
+# (Python 3.11 and above), or with httpx. It uses whichever is installed.
+async = [
+    "httpx2>=2,<3; python_version >= '3.11'",
+    "httpx>=0.27,<1; python_version < '3.11'",
+]
+
+[project.scripts]
+newsman = "newsman.cli:main"
+
+[project.urls]
+Homepage = "https://www.newsman.app/"
+"API documentation" = "https://api.newsman.app/docs/en"
+Repository = "https://github.com/Newsman/newsman-sdk-python"
+Issues = "https://github.com/Newsman/newsman-sdk-python/issues"
+Changelog = "https://github.com/Newsman/newsman-sdk-python/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "coverage>=7.6",
+    "httpx>=0.27,<1",
+    "httpx2>=2,<3; python_version >= '3.11'",
+    "mypy>=1.18",
+    "pyright>=1.1.400",
+    "pytest>=8.4",
+    "ruff>=0.14",
+]
+
+[tool.hatch.version]
+path = "src/newsman/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/tools", "/resources", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE", "/SECURITY.md", "/AGENTS.md", "/llms.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+addopts = "-q --strict-markers --strict-config"
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+files = ["src", "tools", "tests"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+disallow_incomplete_defs = false
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "tools"]
+# The generator writes these files in their final form.
+extend-exclude = ["src/newsman/_generated"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # import order
+    "N",       # naming
+    "UP",      # syntax of the lowest Python supported
+    "B",       # likely bugs
+    "A",       # shadowed builtins
+    "C4",      # comprehensions
+    "SIM",     # simplifications
+    "PT",      # pytest style
+    "RET",     # returns
+    "PIE",
+    "PERF",
+    "RUF",
+    "S",       # security (bandit)
+    "T20",     # no print() in the library
+    "BLE",     # no blind except
+    "FA",      # future annotations
+]
+ignore = [
+    "S101",    # assert is how pytest tests are written
+    "SIM108",  # a ternary is not always clearer
+    "RET505",  # else after return can be the clearer form
+    "PERF203", # try/except in a loop is what the flow runners are
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "T20", "N802", "B018", "PT011", "BLE001"]
+"tools/**" = ["T20", "S603", "S607"]
+"tools/generate.py" = ["E501"]
+"src/newsman/cli/**" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["newsman"]
+
+[tool.ruff.lint.flake8-builtins]
+# The API has a namespace "list" and parameters named "type" and "filter".
+ignorelist = ["list", "type", "filter", "all", "id", "format", "help", "input"]
+
+[tool.coverage.run]
+source = ["newsman"]
+omit = ["*/_generated/*"]
+
+[tool.coverage.report]
+exclude_also = ["if TYPE_CHECKING:", "@overload", "\\.\\.\\.$"]
