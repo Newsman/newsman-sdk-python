@@ -78,7 +78,7 @@ shell is not seen. Give it in `"env"` as above, or save a profile once with `new
 (then no token is needed in the configuration). Without a token the server does not start: it
 ends with exit code 3 and says so on the standard error.
 
-The server offers four tools instead of 212, so it does not fill the agent's context:
+The server offers four tools instead of 218, so it does not fill the agent's context:
 
 | Tool                         | What it does                                          |
 | ---------------------------- | ----------------------------------------------------- |

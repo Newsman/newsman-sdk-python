@@ -4,7 +4,7 @@ A Python library for the [NewsMAN API V2](https://api.newsman.app/docs/en): emai
 WhatsApp marketing - lists, subscribers, segments, newsletters, transactional messages,
 imports, ecommerce remarketing and webhooks.
 
-- One method per API operation (212 of them), with type hints: the editor completes the names
+- One method per API operation (218 of them), with type hints: the editor completes the names
   and shows the parameters, the answer and the error codes of each.
 - Two clients: `Newsman` for ordinary (blocking) code and `AsyncNewsman` for `async` code.
 - No dependencies. The blocking client uses only what comes with Python; the async client

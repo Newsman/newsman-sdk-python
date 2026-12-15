@@ -111,7 +111,7 @@ One client can be shared by all the threads of a program.
 
 ## How calls look
 
-The API has 212 operations in 17 namespaces; an operation is named `namespace.method`, for
+The API has 218 operations in 17 namespaces; an operation is named `namespace.method`, for
 example `subscriber.saveSubscribe`. Each one is a method of the client:
 `newsman.<namespace>.<method>(parameters by name)`.
 

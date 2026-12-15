@@ -361,6 +361,15 @@ def test_the_rate_limit_is_none_for_an_exempt_operation() -> None:
     assert operations.rate_limit("sms.sendone") is None
 
 
+def test_the_order_batches_share_a_rate_limit_of_30_calls_a_minute() -> None:
+    orders = OperationRateLimit(
+        bucket="remarketing.saveOrders,remarketing.saveOrdersFromXML", calls=30, seconds=60
+    )
+
+    assert operations.rate_limit("remarketing.saveOrders") == orders
+    assert operations.rate_limit("remarketing.saveOrdersFromXML") == orders
+
+
 def test_the_rate_limit_is_the_account_limit_for_the_others_known_or_not() -> None:
     account = OperationRateLimit(bucket="account", calls=1000, seconds=60)
 

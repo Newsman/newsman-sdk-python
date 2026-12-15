@@ -454,7 +454,7 @@ def test_doctor_reports_every_check_as_json_without_the_token() -> None:
         r"|not installed; only the async client \(AsyncNewsman\) needs it: .+",
         report["checks"][1]["detail"],
     )
-    assert report["checks"][2]["detail"] == f"newsman-sdk-python {__version__}, 212 API operations"
+    assert report["checks"][2]["detail"] == f"newsman-sdk-python {__version__}, 218 API operations"
     assert (
         report["checks"][3]["detail"] == "from the environment (NEWSMAN_API_TOKEN), user id 12345"
     )

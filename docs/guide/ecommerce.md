@@ -99,6 +99,9 @@ for order_no, result in results.items():
   `errors`. NewsMAN leaves out an order whose order number it does not accept.
 - One call carries 1000 orders. `OrderSync(newsman, orders_per_call=5000)` changes that; 5000
   is the most NewsMAN accepts.
+- NewsMAN takes 30 of these calls a minute (together with `remarketing.saveOrdersFromXML`). For
+  a very long history, give the client a rate limiter (see
+  [Rate limits](configuration.md#rate-limits)) so the calls are paced instead of refused.
 - When a call fails, the error is raised, and the orders of the earlier calls are already
   queued.
 - A list that has no remarketing is refused (error 1508).

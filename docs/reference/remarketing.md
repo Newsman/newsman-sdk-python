@@ -140,7 +140,7 @@ Schedules the saving of multiple orders (up to 5000) for the list that are linke
 
 Schedules the saving of multiple orders (up to 5000) for the list that are linked to the website. Only purchases with validated data will be saved. Saving the purchases will be done in the background.
 
-**Rate limit:** calls to this method are not counted against any limit.
+**Rate limit:** 30 calls per minute, counted together with `remarketing.saveOrdersFromXML`.
 
 ```python
 result = newsman.remarketing.save_orders(list_id=list_id, orders=orders)
@@ -148,7 +148,7 @@ result = newsman.remarketing.save_orders(list_id=list_id, orders=orders)
 
 - HTTP method: `POST`
 - Effect: `write`
-- Rate limit: none: calls are not counted
+- Rate limit: 30 calls a minute, counted together with `remarketing.saveOrdersFromXML`
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -189,7 +189,7 @@ Schedules the saving, from the XML-formatted string, of multiple orders (up to 5
 
 Schedules the saving, from the XML-formatted string, of multiple orders (up to 5000) for the list that are linked to the website. Only purchases with validated data will be saved. Saving the purchases will be done in the background.
 
-**Rate limit:** calls to this method are not counted against any limit.
+**Rate limit:** 30 calls per minute, counted together with `remarketing.saveOrders`.
 
 ```python
 result = newsman.remarketing.save_orders_from_xml(
@@ -200,7 +200,7 @@ result = newsman.remarketing.save_orders_from_xml(
 
 - HTTP method: `POST`
 - Effect: `write`
-- Rate limit: none: calls are not counted
+- Rate limit: 30 calls a minute, counted together with `remarketing.saveOrders`
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

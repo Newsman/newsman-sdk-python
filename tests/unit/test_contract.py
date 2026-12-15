@@ -43,7 +43,7 @@ def _expected(case: dict[str, Any]) -> dict[str, Any]:
 
 def test_the_contract_is_about_the_operations_this_sdk_knows() -> None:
     assert sorted(OPERATIONS) == sorted(operations.ids())
-    assert len(OPERATIONS) == 212
+    assert len(OPERATIONS) == 218
     assert CONTRACT["max_query_string_length"] == MAX_QUERY_STRING_LENGTH
 
 
